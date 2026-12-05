@@ -119,7 +119,10 @@ browser ◄──HTTP── handle.sh ◄────────── PRINT #9
 
 <section id="run" aria-labelledby="h-run">
 <h2 id="h-run"><span class="ln">40</span> RUN</h2>
-<p>Docker (recommended):</p>
+<p>No clone, no build, just pull (amd64 and arm64, from the <a href="https://github.com/dcarrero/laravel-basic/pkgs/container/laravel-basic">GitHub Container Registry</a>):</p>
+<pre class="listing">docker run --rm -p 8000:8000 ghcr.io/dcarrero/laravel-basic
+# open http://localhost:8000</pre>
+<p>Docker Compose (recommended, read-only and all):</p>
 <pre class="listing">git clone https://github.com/dcarrero/laravel-basic.git
 cd laravel-basic
 docker compose up --build

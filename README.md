@@ -154,6 +154,15 @@ A crash in your BASIC gives a `?SYNTAX ERROR` page. With `APP_DEBUG=true` it als
 
 ## Getting started
 
+### Docker, without cloning anything
+
+```bash
+docker run --rm -p 8000:8000 ghcr.io/dcarrero/laravel-basic
+# open http://localhost:8000
+```
+
+Prebuilt for amd64 and arm64 on the [GitHub Container Registry](https://github.com/dcarrero/laravel-basic/pkgs/container/laravel-basic). It is a 1964 language in a 2013 container format, delivered by a 2020 registry. History is a loop.
+
 ### Docker (recommended)
 
 ```bash
