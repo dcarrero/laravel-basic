@@ -310,6 +310,20 @@ Satire or not, the boring parts are done properly: HTML output is escaped, query
 
 Found a vulnerability? See [SECURITY.md](SECURITY.md). Want to understand why all that matters? Read [opensecurity.es](https://opensecurity.es/) (in Spanish).
 
+## In the press
+
+```basic
+10 PRINT "AS SEEN IN"
+20 READ M$, U$ : IF M$ = "END" THEN END
+30 PRINT M$ : GOTO 20
+```
+
+- [programacion.net](https://programacion.net/articulo/laravel-basic-una-satira-de-laravel-escrita-en-basic-que-sirve-http-con-bash-socat-y-bwbasic_4591) (Spanish): how the satire is built, from `DATA` routes to `ON...GOSUB`.
+- [administraciondesistemas.com](https://administraciondesistemas.com/laravel-basic-docker-socat-read-only-tmpfs-healthcheck/) (Spanish): the Docker side, and three bugs that only showed up when tested.
+- [systemadministration.net](https://systemadministration.net/laravel-basic-docker-socat-read-only-tmpfs-healthcheck/) (English): same story, for the sysadmins who skipped Spanish class.
+
+No journalists were harmed. One `GOTO` was.
+
 ## Sponsors
 
 Laravel BASIC is brought to you by people and projects that take technology more seriously than this repo does:
