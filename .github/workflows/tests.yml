@@ -11,3 +11,18 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y bwbasic socat
       - name: RUN
         run: ./gosubtisan test
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: LOAD "DOCKERFILE",8,1
+        run: docker build -t laravel-basic .
+      - name: RUN (INSIDE THE IMAGE)
+        run: docker run --rm laravel-basic ./gosubtisan test
+      - name: RUN (READ-ONLY, AS COMPOSE DOES)
+        run: |
+          docker compose up -d --build
+          for i in $(seq 1 30); do curl -fsS http://localhost:8000/ >/dev/null && break; sleep 1; done
+          curl -fsS http://localhost:8000/users | grep -q 'Ada Byte'
+          docker compose exec -T app sh -c 'test -s /app/storage/logs/laravel-basic.log'
+          docker compose down
