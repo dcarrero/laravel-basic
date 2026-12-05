@@ -21,6 +21,8 @@ td,th{border-bottom:1px dashed var(--dim);padding:.3rem .5rem;text-align:left}
 footer{margin-top:3rem;font-size:.85rem;color:var(--dim)}
 footer a{color:var(--fg)}
 .lower{text-transform:none}
+nav a{white-space:nowrap;display:inline-block}
+@media (max-width:600px){body{font-size:14px;padding:1.2rem 1rem;border-left-width:.6rem;border-right-width:.6rem}pre{overflow-x:auto}nav a{margin-right:.8rem}}
 </style>
 </head>
 <body>
