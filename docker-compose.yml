@@ -6,6 +6,7 @@ services:
     read_only: true
     tmpfs:
       - /tmp
-      - /app/storage/logs
+      # owned by the app user (uid 1000), or the logger writes to the void
+      - /app/storage/logs:uid=1000,gid=1000,mode=0755
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
