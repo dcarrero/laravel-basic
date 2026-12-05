@@ -17,6 +17,9 @@ if [ -f .env ]; then
   done < .env
 fi
 LOG="storage/logs/laravel-basic.log"
+# bwBASIC returns garbage for ENVIRON$ of an unset variable (it does not return ""),
+# so the defaults live here, where strings still behave.
+export APP_NAME="${APP_NAME:-Laravel BASIC}" APP_ENV="${APP_ENV:-production}"
 
 reason() { case "$1" in 200) echo OK;; 302) echo Found;; 400) echo Bad Request;; 404) echo Not Found;;
   405) echo Method Not Allowed;; 414) echo URI Too Long;; 500) echo Internal Server Error;; 504) echo Gateway Timeout;; *) echo Unknown;; esac; }

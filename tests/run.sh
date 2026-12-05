@@ -15,6 +15,7 @@ it() { # description, url, expected status, expected substring
 
 echo "RUN"
 it "home page loads"                 /                 200 'LOAD "LARAVEL",8,1'
+it "app name has a sane default"     /                 200 '<td>APP</td><td>Laravel BASIC</td>'
 it "users index lists users"         /users            200 'Ada Byte'
 it "route parameters work"           /users/3          200 'Amstrad CPC 464'
 it "missing model is a 404"          /users/999        404 "?UNDEF'D STATEMENT ERROR IN 404"
