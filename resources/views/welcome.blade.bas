@@ -12,3 +12,5 @@
 </table>
 <h2>NEXT STEPS</h2>
 <p>10 EDIT ROUTES/WEB.BAS<br>20 ./GOSUBTISAN BUILD<br>30 GOTO 10</p>
+<h2>CREDITS</h2>
+<p>INSPIRED BY <a class="lower" href="https://github.com/pihedy/laravel-cobol">laravel-cobol</a>. THE MAINFRAME CROWD GOT THERE FIRST. WE BROUGHT LINE NUMBERS.</p>
