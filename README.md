@@ -1,5 +1,7 @@
 <div align="center">
 
+**English** · [Español](README.es.md)
+
 ```
     **** LARAVEL BASIC V1 ****
  64K RAM SYSTEM  38911 BASIC BYTES FREE
