@@ -21,7 +21,7 @@ LOAD "LARAVEL",8,1
 ![Since](https://img.shields.io/badge/BASIC%20since-1964-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-[Why](#why-basic) · [A taste](#a-taste) · [Getting started](#getting-started) · [Line-number namespaces](#line-number-namespaces) · [gosubtisan](#gosubtisan) · [Performance](#performance) · [Roadmap](#roadmap) · [FAQ](#faq) · [Sponsors](#sponsors)
+[Why](#why-basic) · [A taste](#a-taste) · [Getting started](#getting-started) · [Line-number namespaces](#line-number-namespaces) · [gosubtisan](#gosubtisan) · [Performance](#performance) · [Roadmap](#roadmap) · [FAQ](#faq) · [Sponsors](#sponsors) · [Author](#author)
 
 </div>
 
@@ -286,10 +286,16 @@ Found a vulnerability? See [SECURITY.md](SECURITY.md). Want to understand why al
 
 ## Sponsors
 
-Laravel BASIC is brought to you by two Spanish-language sites that take programming more seriously than this repo does:
+Laravel BASIC is brought to you by people and projects that take technology more seriously than this repo does:
 
 - **[programacion.net](https://www.programacion.net/)**: programming news, guides and community for developers. Where you go after `10 PRINT "HELLO"`.
 - **[opensecurity.es](https://opensecurity.es/)**: cybersecurity news and analysis. The reason this framework escapes its output.
+- **[Color Vivo](https://colorvivo.com/)**: a network of 100+ digital media sites. Some of them older than this framework's ideas, none older than its language.
+- **[Stackscale](https://www.stackscale.com/)**: European private cloud and bare-metal infrastructure. Enough RAM to run every BASIC program ever written, at the same time.
+
+## Author
+
+Made by [David Carrero Fernández-Baillo](https://carrero.es/), who wrote his first `10 PRINT` long before the web existed. Read more about tech, cloud and the occasional bad idea like this one on his blog, **[carrero.es](https://carrero.es/)** (Spanish).
 
 ## Contributing
 
