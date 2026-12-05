@@ -17,9 +17,13 @@ LOAD "LARAVEL",8,1
 ![Line numbers](https://img.shields.io/badge/line%20numbers-required-3e31a2)
 ![GOTO](https://img.shields.io/badge/GOTO-considered%20helpful-a5a5ff)
 ![Local variables](https://img.shields.io/badge/local%20variables-0-red)
-![Tests](https://img.shields.io/badge/tests-13%20passing%20(curl)-brightgreen)
+![Tests](https://img.shields.io/badge/tests-14%20passing%20(curl)-brightgreen)
 ![Since](https://img.shields.io/badge/BASIC%20since-1964-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
+
+<img src="docs/screenshots/home.png" alt="Laravel BASIC welcome page: a Commodore 64 style screen that says LOAD LARAVEL,8,1 and lists 0 local variables" width="800">
+
+*Real screenshot. Served by bash, socat and a BASIC interpreter. No PHP was harmed.*
 
 [Why](#why-basic) · [A taste](#a-taste) · [Getting started](#getting-started) · [Line-number namespaces](#line-number-namespaces) · [gosubtisan](#gosubtisan) · [Performance](#performance) · [Roadmap](#roadmap) · [FAQ](#faq) · [Sponsors](#sponsors) · [Author](#author)
 
@@ -49,6 +53,10 @@ Laravel ports exist for Rust and Go. A COBOL one [already exists](https://github
 | Lines per route | ~1 | ~1 (we were surprised too) |
 
 ## A taste
+
+<p align="center"><img src="docs/screenshots/demo.gif" alt="Browsing Laravel BASIC: home, users list, one user and the 404 page" width="800"></p>
+
+Six seconds, four routes, zero local variables. Every frame was rendered by `PRINT #9`.
 
 ### Routes are DATA statements
 
@@ -83,6 +91,8 @@ BASIC cannot `GOSUB` to a variable. So `gosubtisan build` writes the `ON...GOSUB
 21190 RETURN
 ```
 
+<p align="center"><img src="docs/screenshots/users.png" alt="GET /users: a table of eight users and their first computers" width="49%"> <img src="docs/screenshots/user-show.png" alt="GET /users/3: Amy Strad, Amstrad CPC 464, coding since 1984" width="49%"></p>
+
 `$request->route('id')` is `PV$(1)`. `findOrFail()` is `GOSUB 4200` followed by your own sense of responsibility. `view()->with()` is `GOSUB 3800`.
 
 ### Blade (sort of)
@@ -95,6 +105,10 @@ BASIC cannot `GOSUB` to a variable. So `gosubtisan build` writes the `ON...GOSUB
 
 `{{ }}` is HTML-escaped at line 3500. `{!! !!}` is not. Same contract as Laravel, implemented with `MID$` and willpower.
 
+<p align="center"><img src="docs/screenshots/xss-escaped.png" alt="GET /hello?name=<script>alert(1)</script> prints the tag as harmless text" width="800"></p>
+
+`/hello?name=<script>alert(1)</script>` says hello to your script instead of running it. Escaped at line 3500, in BASIC, by hand.
+
 ### Layouts
 
 Laravel calls it `@extends('layouts.app')`. We call it *line 3000, three times*:
@@ -105,6 +119,10 @@ Laravel calls it `@extends('layouts.app')`. We call it *line 3000, three times*:
 3730 VIEW$ = LV$ : GOSUB 3000
 3740 VIEW$ = "layouts/footer" : GOSUB 3000
 ```
+
+It is even responsive, which is more than a 14-inch CRT ever promised:
+
+<p align="center"><img src="docs/screenshots/home-mobile.png" alt="The home page on a 390 px wide phone screen" width="300"></p>
 
 ### JSON APIs
 
@@ -124,6 +142,8 @@ READY.
 █
 ```
 
+<p align="center"><img src="docs/screenshots/404.png" alt="GET /users/999: ?UNDEF'D STATEMENT ERROR IN 404" width="800"></p>
+
 A crash in your BASIC gives a `?SYNTAX ERROR` page. With `APP_DEBUG=true` it also shows the real interpreter error and line number. With `APP_DEBUG=false` it doesn't, because [leaking stack traces in production](https://opensecurity.es/) is not retro, just bad.
 
 ### 10 GOTO 10 as a Service
@@ -140,6 +160,10 @@ cd laravel-basic
 docker compose up --build
 # open http://localhost:8000
 ```
+
+The container runs as a non-root user, with a read-only filesystem, no capabilities and a healthcheck that asks `ARE YOU ALIVE?` every 30 seconds. Logs go to a tmpfs owned by that user, so they actually get written:
+
+<p align="center"><img src="docs/screenshots/docker.png" alt="docker compose ps shows the container healthy; curl shows the security headers; the log shows real requests" width="800"></p>
 
 ### Bare metal (Debian/Ubuntu)
 
@@ -214,6 +238,8 @@ GET     /goto                  GOSUB 23000  GotoController.BAS
 GET     /api/users             GOSUB 21300  UserController.BAS
 GET     /api/users/{id}        GOSUB 21200  UserController.BAS
 ```
+
+<p align="center"><img src="docs/screenshots/cli.png" alt="./gosubtisan route:list and ./gosubtisan test: 14 passed, 0 failed, READY." width="800"></p>
 
 | Command | What it does |
 |---|---|
