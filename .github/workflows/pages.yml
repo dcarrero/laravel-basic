@@ -20,7 +20,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: LOAD "SCREENSHOTS",8,1
-        run: mkdir -p site/screenshots && cp docs/screenshots/* site/screenshots/
+        run: |
+          mkdir -p site/screenshots && cp docs/screenshots/* site/screenshots/
+          command -v convert >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; }
+          for f in users user-show xss-escaped 404; do
+            convert "site/screenshots/$f.png" -resize 640x -strip -colors 64 "site/screenshots/$f-640.png"
+          done
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:

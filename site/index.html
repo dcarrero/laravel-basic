@@ -51,11 +51,14 @@ Elegant syntax. Expressive GOTOs. Zero local variables.</p>
 <h2 id="h-what"><span class="ln">10</span> PRINT "WHAT IS THIS"</h2>
 <p><strong>This is satire.</strong> It is also real: it serves HTTP, routes requests, renders templates, escapes output, reads a database and answers JSON. Written in BASIC. On purpose. Not affiliated with, endorsed by or a threat to <a href="https://laravel.com">Laravel</a>.</p>
 <p>BASIC cannot open sockets. Neither could your Commodore 64. So <code>socat</code> listens, a 100-line bash adapter does the HTTP part, and <a href="https://sourceforge.net/projects/bwbasic/">bwBASIC</a> does everything else: routing, controllers, templates, escaping, URL decoding, CSV parsing and JSON.</p>
-<pre class="listing" aria-label="How a request travels">browser ──TCP──► socat ──stdin──► bootstrap/handle.sh ──file──► bwbasic build/APP.BAS
+<figure>
+<pre class="listing" role="img" aria-label="How a request travels: the browser connects to socat over TCP, socat passes the request to bootstrap/handle.sh, which writes a file for bwbasic to run build/APP.BAS. Inside BASIC, line 10 INDEX.BAS calls the router at 1000, the dispatcher at 9000 does ON...GOSUB to a controller in the 20000s, which renders a view at 3000. The output goes back through handle.sh to the browser as HTTP.">browser ──TCP──► socat ──stdin──► bootstrap/handle.sh ──file──► bwbasic build/APP.BAS
                                                                   │
    10 INDEX.BAS ► 1000 ROUTER ► 9000 ON...GOSUB ► 2xxxx CONTROLLER ► 3000 VIEW
                                                                   │
 browser ◄──HTTP── handle.sh ◄────────── PRINT #9 ─────────────────┘</pre>
+<figcaption>How a request travels. No PHP was involved.</figcaption>
+</figure>
 </section>
 
 <section id="routes" aria-labelledby="h-routes">
@@ -73,7 +76,7 @@ browser ◄──HTTP── handle.sh ◄────────── PRINT #9
 <div class="tablewrap">
 <table>
 <caption class="sr">Laravel compared with Laravel BASIC</caption>
-<thead><tr><th scope="col"></th><th scope="col">Laravel (PHP)</th><th scope="col">Laravel BASIC</th></tr></thead>
+<thead><tr><td></td><th scope="col">Laravel (PHP)</th><th scope="col">Laravel BASIC</th></tr></thead>
 <tbody>
 <tr><th scope="row">Controller dispatch</th><td>Reflection + container</td><td><code>ON RTN GOSUB</code></td></tr>
 <tr><th scope="row">Dependency injection</th><td>Service container</td><td>Every variable is global, so everything is already injected</td></tr>
@@ -90,24 +93,24 @@ browser ◄──HTTP── handle.sh ◄────────── PRINT #9
 <h2 id="h-screens"><span class="ln">30</span> GOSUB SCREENSHOTS</h2>
 <p>Real screenshots. Served by bash, socat and a BASIC interpreter. No PHP was harmed.</p>
 <figure>
-<img src="screenshots/home.png" width="1280" height="800" alt="Laravel BASIC welcome page: a Commodore 64 style screen that says LOAD LARAVEL,8,1 and lists 0 local variables">
+<img src="screenshots/home.png" width="1280" height="800" fetchpriority="high" alt="Laravel BASIC welcome page: a Commodore 64 style screen that says LOAD LARAVEL,8,1 and lists 0 local variables">
 <figcaption>GET / . The welcome page.</figcaption>
 </figure>
 <div class="grid">
 <figure>
-<img src="screenshots/users.png" width="1280" height="800" loading="lazy" alt="GET /users: a table of eight users and their first computers">
+<img src="screenshots/users.png" srcset="screenshots/users-640.png 640w, screenshots/users.png 1280w" sizes="(max-width: 640px) 100vw, 440px" width="1280" height="800" loading="lazy" alt="GET /users: a table of eight users and their first computers">
 <figcaption>GET /users . GOTOquent reads a CSV.</figcaption>
 </figure>
 <figure>
-<img src="screenshots/user-show.png" width="1280" height="800" loading="lazy" alt="GET /users/3: Amy Strad, Amstrad CPC 464, coding since 1984">
+<img src="screenshots/user-show.png" srcset="screenshots/user-show-640.png 640w, screenshots/user-show.png 1280w" sizes="(max-width: 640px) 100vw, 440px" width="1280" height="800" loading="lazy" alt="GET /users/3: Amy Strad, Amstrad CPC 464, coding since 1984">
 <figcaption>GET /users/3 . Route model binding, manually bound.</figcaption>
 </figure>
 <figure>
-<img src="screenshots/xss-escaped.png" width="1280" height="800" loading="lazy" alt="GET /hello with a script tag in the name: the tag is printed as harmless text">
+<img src="screenshots/xss-escaped.png" srcset="screenshots/xss-escaped-640.png 640w, screenshots/xss-escaped.png 1280w" sizes="(max-width: 640px) 100vw, 440px" width="1280" height="800" loading="lazy" alt="GET /hello with a script tag in the name: the tag is printed as harmless text">
 <figcaption>GET /hello?name=&lt;script&gt; . Escaped at line 3500, by hand.</figcaption>
 </figure>
 <figure>
-<img src="screenshots/404.png" width="1280" height="800" loading="lazy" alt="GET /users/999: ?UNDEF'D STATEMENT ERROR IN 404">
+<img src="screenshots/404.png" srcset="screenshots/404-640.png 640w, screenshots/404.png 1280w" sizes="(max-width: 640px) 100vw, 440px" width="1280" height="800" loading="lazy" alt="GET /users/999: ?UNDEF'D STATEMENT ERROR IN 404">
 <figcaption>GET /users/999 . ?UNDEF'D STATEMENT ERROR IN 404.</figcaption>
 </figure>
 </div>
