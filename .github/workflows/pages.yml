@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: LOAD "SCREENSHOTS",8,1
         run: mkdir -p site/screenshots && cp docs/screenshots/* site/screenshots/
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
