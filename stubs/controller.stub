@@ -1,0 +1,6 @@
+{{LO}} REM @range {{LO}}-{{HI}}
+{{L1}} REM APP/HTTP/CONTROLLERS/{{NAME}}.BAS
+{{L2}} REM INDEX(). EDIT ME. NUMBER IN TENS, YOU WILL THANK YOURSELF LATER.
+{{L10}} K$ = "title" : V$ = "{{NAME}}" : GOSUB 3800
+{{L20}} VIEW$ = "welcome" : GOSUB 3700
+{{L30}} RETURN

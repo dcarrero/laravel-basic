@@ -1,0 +1,9 @@
+id,name,email,machine,since
+1,Ada Byte,ada@example.com,Commodore 64,1982
+2,Rick Spectrum,rick@example.com,ZX Spectrum 48K,1982
+3,Amy Strad,amy@example.com,Amstrad CPC 464,1984
+4,Max X,max@example.com,MSX,1983
+5,Bea Bee,bea@example.com,BBC Micro,1981
+6,Tandy Trash,tandy@example.com,TRS-80,1977
+7,Woz Fan,woz@example.com,Apple II,1977
+8,Dragon Lady,dragon@example.com,Dragon 32,1982

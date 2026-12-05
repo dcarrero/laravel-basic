@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/storage/logs
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

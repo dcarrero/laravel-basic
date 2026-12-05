@@ -1,0 +1,13 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: LOAD "BWBASIC",8,1
+        run: sudo apt-get update && sudo apt-get install -y bwbasic socat
+      - name: RUN
+        run: ./gosubtisan test

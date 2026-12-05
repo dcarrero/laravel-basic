@@ -1,0 +1,51 @@
+21000 REM @range 21000-21999
+21001 REM APP/HTTP/CONTROLLERS/USERCONTROLLER.BAS
+21002 REM INDEX(): GET /users
+21003 REM PAGINATION IS AUTOMATIC: STRINGS STOP AT 5000 CHARACTERS.
+21010 TABLE$ = "users" : GOSUB 4000
+21020 ROWS$ = ""
+21030 FOR U = 1 TO NR
+21040 S$ = DB$(U, 2) : GOSUB 3500 : UN$ = S$
+21050 S$ = DB$(U, 4) : GOSUB 3500 : UM$ = S$
+21060 ROWS$ = ROWS$ + "<tr><td>" + DB$(U, 1) + "</td><td><a href=" + CHR$(34) + "/users/" + DB$(U, 1) + CHR$(34) + ">" + UN$ + "</a></td><td>" + UM$ + "</td><td>" + DB$(U, 5) + "</td></tr>"
+21070 NEXT U
+21080 K$ = "title" : V$ = "Users" : GOSUB 3800
+21090 K$ = "count" : V$ = MID$(STR$(NR), 2) : GOSUB 3800
+21095 K$ = "rows" : V$ = ROWS$ : GOSUB 3800
+21096 VIEW$ = "users/index" : GOSUB 3700
+21099 RETURN
+21100 REM SHOW(ID): GET /users/{id}. ROUTE MODEL BINDING, MANUALLY BOUND.
+21110 TABLE$ = "users" : FINDID$ = PV$(1) : GOSUB 4200
+21120 IF FR = 0 THEN GOSUB 5000 : RETURN
+21130 K$ = "title" : COL$ = "name" : GOSUB 4300 : V$ = CV$ : GOSUB 3800
+21140 K$ = "id" : V$ = FINDID$ : GOSUB 3800
+21150 K$ = "email" : COL$ = "email" : GOSUB 4300 : V$ = CV$ : GOSUB 3800
+21160 K$ = "machine" : COL$ = "machine" : GOSUB 4300 : V$ = CV$ : GOSUB 3800
+21170 K$ = "since" : COL$ = "since" : GOSUB 4300 : V$ = CV$ : GOSUB 3800
+21180 VIEW$ = "users/show" : GOSUB 3700
+21190 RETURN
+21200 REM API SHOW(ID): GET /api/users/{id}. JSON RESOURCES, HAND-STITCHED.
+21210 TABLE$ = "users" : FINDID$ = PV$(1) : GOSUB 4200
+21220 IF FR > 0 THEN 21240
+21230 HTTPSTATUS = 404 : JSON$ = "{" + CHR$(34) + "message" + CHR$(34) + ":" + CHR$(34) + "?UNDEF'D STATEMENT ERROR" + CHR$(34) + "}" : GOSUB 2300 : RETURN
+21240 RW = FR : GOSUB 21500
+21250 JSON$ = "{" + CHR$(34) + "data" + CHR$(34) + ":" + UJ$ + "}" : GOSUB 2300
+21260 RETURN
+21300 REM API INDEX(): GET /api/users
+21310 TABLE$ = "users" : GOSUB 4000
+21320 JSON$ = ""
+21330 FOR RW = 1 TO NR
+21340 GOSUB 21500
+21350 IF RW > 1 THEN JSON$ = JSON$ + ","
+21360 JSON$ = JSON$ + UJ$
+21370 NEXT RW
+21380 JSON$ = "{" + CHR$(34) + "data" + CHR$(34) + ":[" + JSON$ + "]}" : GOSUB 2300
+21390 RETURN
+21500 REM TOARRAY(): ROW RW -> UJ$. ELOQUENT RESOURCES, BUT YOU CAN SEE THE SEAMS.
+21510 UJ$ = "{" + CHR$(34) + "id" + CHR$(34) + ":" + DB$(RW, 1)
+21520 FOR CI = 2 TO NC
+21530 S$ = DB$(RW, CI) : GOSUB 2800
+21540 UJ$ = UJ$ + "," + CHR$(34) + DC$(CI) + CHR$(34) + ":" + CHR$(34) + S$ + CHR$(34)
+21550 NEXT CI
+21560 UJ$ = UJ$ + "}"
+21570 RETURN
