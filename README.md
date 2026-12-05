@@ -304,6 +304,16 @@ There are none. Every subroutine documents which globals it reads and writes, in
 **I want to learn a language with local variables.**
 Fair. Start at [programacion.net](https://www.programacion.net/) (in Spanish).
 
+## Docs
+
+The long versions, for people who read manuals (all four of you):
+
+- [Architecture](docs/architecture.md): socat, bash, bwBASIC and how a URL becomes a line number.
+- [gosubtisan](docs/gosubtisan.md): every command, with real output.
+- [Deployment](docs/deployment.md): read-only Docker, tmpfs, healthcheck, and why not production.
+- [Testing](docs/testing.md): curl, grep and GitHub Actions.
+- [Contributing](docs/contributing.md): add a route, add a view, number your commits.
+
 ## Security
 
 Satire or not, the boring parts are done properly: HTML output is escaped, query strings are decoded in BASIC and escaped again on output, debug details are hidden in production, request size is limited, every request has an execution timeout, and responses ship with `Content-Security-Policy`, `X-Content-Type-Options`, `X-Frame-Options` and `Referrer-Policy`.
