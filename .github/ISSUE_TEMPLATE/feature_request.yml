@@ -1,0 +1,31 @@
+name: "Feature request (port it to FORTRAN)"
+description: Suggest an idea. Bad ideas are on-brand.
+title: "FEATURE: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before asking for local variables, please read the FAQ. Then ask anyway.
+  - type: textarea
+    id: idea
+    attributes:
+      label: 10 PRINT "THE IDEA"
+      description: What should Laravel BASIC do that it does not do yet?
+      placeholder: Port it to FORTRAN. Add POST requests. Make GOTO even more helpful.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 20 PRINT "WHY"
+      description: Who needs this, and why did they choose BASIC?
+  - type: dropdown
+    id: lines
+    attributes:
+      label: 30 PRINT "HOW MANY LINE NUMBERS WILL IT COST"
+      options:
+        - Under 100 (a GOSUB or two)
+        - Under 1000 (a whole controller range)
+        - More than 1000 (we will need microservices)
+        - It requires RENUM (rejected in advance)

@@ -1,0 +1,45 @@
+name: "?SYNTAX ERROR (bug report)"
+description: Something broke. In BASIC. Shocking.
+title: "?SYNTAX ERROR: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not `RENUM` anything while we look at it.
+        Security problems go to [SECURITY.md](https://github.com/dcarrero/laravel-basic/blob/main/SECURITY.md), not here.
+  - type: textarea
+    id: what
+    attributes:
+      label: 10 PRINT "WHAT HAPPENED"
+      description: What did you expect, and what did you get instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 20 PRINT "HOW TO REPRODUCE"
+      description: Route, request or gosubtisan command. Line numbers welcome.
+      placeholder: |
+        1. docker compose up --build
+        2. curl -i http://localhost:8000/...
+        3. ?UNDEF'D STATEMENT ERROR
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: 30 PRINT "HOW ARE YOU RUNNING IT"
+      options:
+        - docker run ghcr.io/dcarrero/laravel-basic
+        - docker compose
+        - Bare metal (bwbasic + socat)
+        - On an actual Commodore 64 (please send photos)
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 40 PRINT "LOGS"
+      description: Output of storage/logs/laravel-basic.log or the error page with APP_DEBUG=true.
+      render: text
