@@ -366,6 +366,8 @@ Hecho por [David Carrero Fernández-Baillo](https://carrero.es/), que escribió 
 
 ## Contribuir
 
+Dudas, ideas o tu propio port de Laravel a un lenguaje que no debería tenerlo: [Discussions](https://github.com/dcarrero/laravel-basic/discussions) ([Show your port](https://github.com/dcarrero/laravel-basic/discussions/7)). Los fallos, a Issues.
+
 Los PR son bienvenidos. Numera tus líneas de diez en diez. No uses `RENUM`. Lee [CONTRIBUTING.md](CONTRIBUTING.md). Qué ha cambiado y cuándo: [CHANGELOG.md](CHANGELOG.md).
 
 ## Agradecimientos

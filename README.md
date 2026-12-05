@@ -366,6 +366,8 @@ Made by [David Carrero Fernández-Baillo](https://carrero.es/), who wrote his fi
 
 ## Contributing
 
+Questions, ideas or your own port of Laravel to a language that should not have one: [Discussions](https://github.com/dcarrero/laravel-basic/discussions) ([Show your port](https://github.com/dcarrero/laravel-basic/discussions/7)). Bugs go to Issues.
+
 PRs are welcome. Number your lines in tens. Do not `RENUM`. Read [CONTRIBUTING.md](CONTRIBUTING.md). What changed and when: [CHANGELOG.md](CHANGELOG.md).
 
 ## Acknowledgements
