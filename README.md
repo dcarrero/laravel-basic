@@ -19,7 +19,11 @@ LOAD "LARAVEL",8,1
 ![Line numbers](https://img.shields.io/badge/line%20numbers-required-3e31a2)
 ![GOTO](https://img.shields.io/badge/GOTO-considered%20helpful-a5a5ff)
 ![Local variables](https://img.shields.io/badge/local%20variables-0-red)
-![Tests](https://img.shields.io/badge/tests-14%20passing%20(curl)-brightgreen)
+[![tests](https://github.com/dcarrero/laravel-basic/actions/workflows/tests.yml/badge.svg)](https://github.com/dcarrero/laravel-basic/actions/workflows/tests.yml)
+[![shellcheck](https://github.com/dcarrero/laravel-basic/actions/workflows/shellcheck.yml/badge.svg)](https://github.com/dcarrero/laravel-basic/actions/workflows/shellcheck.yml)
+[![pages](https://github.com/dcarrero/laravel-basic/actions/workflows/pages.yml/badge.svg)](https://dcarrero.github.io/laravel-basic/)
+[![Release](https://img.shields.io/github/v/release/dcarrero/laravel-basic)](https://github.com/dcarrero/laravel-basic/releases/latest)
+[![GHCR](https://img.shields.io/badge/ghcr.io-laravel--basic-3e31a2?logo=docker)](https://github.com/dcarrero/laravel-basic/pkgs/container/laravel-basic)
 ![Since](https://img.shields.io/badge/BASIC%20since-1964-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
@@ -360,7 +364,7 @@ Made by [David Carrero Fernández-Baillo](https://carrero.es/), who wrote his fi
 
 ## Contributing
 
-PRs are welcome. Number your lines in tens. Do not `RENUM`. Read [CONTRIBUTING.md](CONTRIBUTING.md).
+PRs are welcome. Number your lines in tens. Do not `RENUM`. Read [CONTRIBUTING.md](CONTRIBUTING.md). What changed and when: [CHANGELOG.md](CHANGELOG.md).
 
 ## Acknowledgements
 
