@@ -4,8 +4,9 @@ Yes, a satirical BASIC framework has a security policy. That is the joke and als
 
 ## Reporting a vulnerability
 
-Please **do not** open a public issue. Use GitHub's private vulnerability reporting
-(Security tab → "Report a vulnerability") and include steps to reproduce.
+Please **do not** open a public issue. Use GitHub's private vulnerability reporting:
+**[Report a vulnerability](https://github.com/dcarrero/laravel-basic/security/advisories/new)**
+(or Security tab → "Report a vulnerability") and include steps to reproduce.
 
 We will answer within a reasonable time, which in BASIC terms means before the next `NEXT`.
 
