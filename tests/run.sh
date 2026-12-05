@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The test suite. PHPUnit has assertions. We have curl and grep.
 set -u
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 PORT="${TEST_PORT:-8099}"; B="http://127.0.0.1:$PORT"; PASS=0; FAIL=0
 ./gosubtisan build >/dev/null || exit 1
 socat "TCP-LISTEN:$PORT,bind=127.0.0.1,reuseaddr,fork" EXEC:"$PWD/bootstrap/handle.sh" & SRV=$!
@@ -32,4 +32,4 @@ hdr=$(curl -s -I "$B/")
 if grep -qi 'x-content-type-options: nosniff' <<<"$hdr" && grep -qi 'content-security-policy' <<<"$hdr"; then PASS=$((PASS+1)); echo "  PASS security headers are present"; else FAIL=$((FAIL+1)); echo "  FAIL security headers"; fi
 
 printf '\n%d PASSED, %d FAILED\n' "$PASS" "$FAIL"
-[ "$FAIL" -eq 0 ] && echo "READY." || { echo "?TEST FAILED ERROR"; exit 1; }
+if [ "$FAIL" -eq 0 ]; then echo "READY."; else echo "?TEST FAILED ERROR"; exit 1; fi

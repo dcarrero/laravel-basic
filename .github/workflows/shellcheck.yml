@@ -1,0 +1,11 @@
+name: shellcheck
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: LINT "BASH",8,1
+        run: shellcheck --version && shellcheck gosubtisan bootstrap/*.sh tests/*.sh

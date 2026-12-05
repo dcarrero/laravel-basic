@@ -7,7 +7,7 @@
 # ------------------------------------------------------------------
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "$ROOT"
+cd "$ROOT" || exit 1
 # .env never overrides real environment variables (so Docker's APP_DEBUG=false wins)
 if [ -f .env ]; then
   while IFS='=' read -r k v; do
@@ -79,6 +79,6 @@ status=$(sed -n 's/^STATUS //p;/^BODY$/q' "$TMP/response" | head -n1)
 ctype=$(sed -n 's/^TYPE //p;/^BODY$/q' "$TMP/response" | head -n1)
 extra=$(sed -n 's/^HEADER //p;/^BODY$/q' "$TMP/response" | head -n1)
 sed '1,/^BODY$/d' "$TMP/response" > "$TMP/body"
-[ $method_is_head -eq 1 ] && : > "$TMP/body"
+[ "$method_is_head" -eq 1 ] && : > "$TMP/body"
 send "${status:-200}" "${ctype:-text/html}" "$TMP/body" "$extra"
 log "${status:-200}"
