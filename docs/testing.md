@@ -19,7 +19,7 @@ it "output is HTML-escaped"  "/hello?name=%3Cscript%3E" 200 'HELLO, &lt;script&g
 #   description               URL                        status  expected substring
 ```
 
-Current suite, 14 tests:
+Current suite, 21 tests:
 
 ```
 RUN
@@ -35,10 +35,17 @@ RUN
   PASS api show returns json
   PASS api 404 returns json
   PASS trailing slash is tolerated
+  PASS metrics speak prometheus
+  PASS metrics label routes, not paths
+  PASS metrics count the 404s too
+  PASS metrics know the uptime
+  PASS metrics have a histogram
+  PASS metrics count local variables
+  PASS metrics content type is what Prometheus expects
   PASS 10 GOTO 10 redirects to itself
   PASS security headers are present
 
-14 PASSED, 0 FAILED
+21 PASSED, 0 FAILED
 READY.
 ```
 

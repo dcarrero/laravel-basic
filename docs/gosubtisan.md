@@ -29,7 +29,7 @@ writes the `ON RTN GOSUB` dispatcher. Run it after editing routes.
 
 ```
 $ ./gosubtisan build
-BUILD/APP.BAS: 303 LINES, 7 ROUTES. READY.
+BUILD/APP.BAS: 471 LINES, 8 ROUTES. READY.
 ```
 
 ## serve
@@ -48,6 +48,7 @@ GET     /users                 GOSUB 21000  UserController.BAS
 GET     /users/{id}            GOSUB 21100  UserController.BAS
 GET     /hello                 GOSUB 22000  HelloController.BAS
 GET     /goto                  GOSUB 23000  GotoController.BAS
+GET     /metrics               GOSUB 24000  MetricsController.BAS
 GET     /api/users             GOSUB 21300  UserController.BAS
 GET     /api/users/{id}        GOSUB 21200  UserController.BAS
 ```
@@ -59,8 +60,8 @@ The name must match `^[A-Z][A-Za-z0-9]*Controller$`.
 
 ```
 $ ./gosubtisan make:controller PingController
-CONTROLLER CREATED: app/Http/Controllers/PingController.BAS (LINES 24000-24999)
-ADD A ROUTE:  DATA "GET", "/your-uri", 24000
+CONTROLLER CREATED: app/Http/Controllers/PingController.BAS (LINES 25000-25999)
+ADD A ROUTE:  DATA "GET", "/your-uri", 25000
 READY.
 ```
 

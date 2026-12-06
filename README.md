@@ -158,6 +158,20 @@ A crash in your BASIC gives a `?SYNTAX ERROR` page. With `APP_DEBUG=true` it als
 
 `GET /goto` redirects to `/goto`. Forever. Your browser will give up before we do.
 
+### Prometheus, in BASIC
+
+`GET /metrics` speaks the Prometheus text format. It is a controller like any other, at line 24000: it reads the request log with `LINE INPUT`, splits it with `INSTR` and counts with arrays.
+
+```
+$ curl -s localhost:8000/metrics | grep -E 'requests_total|local'
+laravel_basic_http_requests_total{method="GET",route="/users",status="200"} 1
+laravel_basic_http_requests_total{method="GET",route="/users/{id}",status="200"} 1
+laravel_basic_http_requests_total{method="GET",route="(unmatched)",status="404"} 1
+laravel_basic_local_variables 0
+```
+
+Labels use the route pattern, never the raw path, so a scanner cannot blow up your cardinality. There is a latency histogram, uptime, build info and a gauge that counts the framework's own lines. Parsing in BASIC is slow, so it keeps a cache and only parses new log lines. Details in [docs/metrics.md](docs/metrics.md).
+
 ## Getting started
 
 ### Docker, without cloning anything
@@ -252,6 +266,7 @@ GET     /users                 GOSUB 21000  UserController.BAS
 GET     /users/{id}            GOSUB 21100  UserController.BAS
 GET     /hello                 GOSUB 22000  HelloController.BAS
 GET     /goto                  GOSUB 23000  GotoController.BAS
+GET     /metrics               GOSUB 24000  MetricsController.BAS
 GET     /api/users             GOSUB 21300  UserController.BAS
 GET     /api/users/{id}        GOSUB 21200  UserController.BAS
 ```
@@ -329,6 +344,7 @@ The long versions, for people who read manuals (all four of you):
 - [gosubtisan](docs/gosubtisan.md): every command, with real output.
 - [Deployment](docs/deployment.md): read-only Docker, tmpfs, healthcheck, and why not production.
 - [Testing](docs/testing.md): curl, grep and GitHub Actions.
+- [Metrics](docs/metrics.md): `/metrics` for Prometheus, written in BASIC.
 - [Contributing](docs/contributing.md): add a route, add a view, number your commits.
 
 ## Security

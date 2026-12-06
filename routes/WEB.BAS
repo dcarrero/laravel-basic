@@ -7,3 +7,4 @@
 10030 DATA "GET", "/users/{id}", 21100
 10040 DATA "GET", "/hello", 22000
 10050 DATA "GET", "/goto", 23000
+10060 DATA "GET", "/metrics", 24000

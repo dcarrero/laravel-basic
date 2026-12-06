@@ -158,6 +158,20 @@ Si tu BASIC se rompe, sale una página de `?SYNTAX ERROR`. Con `APP_DEBUG=true` 
 
 `GET /goto` redirige a `/goto`. Para siempre. Tu navegador se rendirá antes que nosotros.
 
+### Prometheus, en BASIC
+
+`GET /metrics` habla el formato de texto de Prometheus. Es un controlador más, en la línea 24000: lee el log de peticiones con `LINE INPUT`, lo trocea con `INSTR` y cuenta con arrays.
+
+```
+$ curl -s localhost:8000/metrics | grep -E 'requests_total|local'
+laravel_basic_http_requests_total{method="GET",route="/users",status="200"} 1
+laravel_basic_http_requests_total{method="GET",route="/users/{id}",status="200"} 1
+laravel_basic_http_requests_total{method="GET",route="(unmatched)",status="404"} 1
+laravel_basic_local_variables 0
+```
+
+Las etiquetas usan el patrón de la ruta y nunca la URL tal cual, así que un escáner no te dispara la cardinalidad. Trae histograma de latencia, tiempo en marcha, versión y un indicador que cuenta las líneas del propio framework. Como trocear texto en BASIC es lento, guarda una caché y solo lee las líneas nuevas del log. Los detalles, en [docs/metrics.md](docs/metrics.md).
+
 ## Primeros pasos
 
 ### Docker, sin clonar nada
@@ -252,6 +266,7 @@ GET     /users                 GOSUB 21000  UserController.BAS
 GET     /users/{id}            GOSUB 21100  UserController.BAS
 GET     /hello                 GOSUB 22000  HelloController.BAS
 GET     /goto                  GOSUB 23000  GotoController.BAS
+GET     /metrics               GOSUB 24000  MetricsController.BAS
 GET     /api/users             GOSUB 21300  UserController.BAS
 GET     /api/users/{id}        GOSUB 21200  UserController.BAS
 ```
@@ -329,6 +344,7 @@ Las versiones largas, para quien lee manuales (los cuatro que hay). Están en in
 - [gosubtisan](docs/gosubtisan.md): todos los comandos, con salidas reales.
 - [Despliegue](docs/deployment.md): Docker en solo lectura, tmpfs, healthcheck y por qué no en producción.
 - [Tests](docs/testing.md): curl, grep y GitHub Actions.
+- [Métricas](docs/metrics.md): `/metrics` para Prometheus, escrito en BASIC.
 - [Cómo contribuir](docs/contributing.md): añadir una ruta, añadir una vista y numerar tus commits.
 
 ## Seguridad

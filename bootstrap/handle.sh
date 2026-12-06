@@ -47,11 +47,12 @@ fail_page() { # status, title, detail
   log "$1"
 }
 
-log() { printf '[%s] %s %s %s %sms\n' "$(date -u +%FT%TZ)" "${method:--}" "${target:--}" "$1" "$(( ($(date +%s%N) - START) / 1000000 ))" >> "$LOG" 2>/dev/null || true; }
+# one line per request: [time] METHOD TARGET STATUS 45ms ROUTE. /metrics reads it back.
+log() { printf '[%s] %s %s %s %sms %s\n' "$(date -u +%FT%TZ)" "${method:--}" "${target:--}" "$1" "$(( ($(date +%s%N) - START) / 1000000 ))" "${route:-(unmatched)}" >> "$LOG" 2>/dev/null || true; }
 
 START=$(date +%s%N)
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
-method=""; target=""
+method=""; target=""; route=""
 
 IFS= read -r -t 10 line || exit 0
 line=${line%$'\r'}
@@ -67,7 +68,14 @@ path=${target%%\?*}; query=""
 [[ "$target" == *\?* ]] && query=${target#*\?}
 [ "$path" != "/" ] && path=${path%/}
 
-printf '%s\n%s\n%s\n' "$method" "$path" "$query" > "$TMP/request"
+# the request file: method, path, query, now, server start, log, metrics cache in, metrics cache out.
+# Empty means "not available". BASIC cannot ask the filesystem, so we ask for it.
+CACHE="storage/logs/metrics.cache"
+logpath=""; [ -r "$LOG" ] && logpath="$LOG"
+cachein=""; [ -r "$CACHE" ] && cachein="$CACHE"
+cacheout=""; [ -w storage/logs ] && cacheout="$CACHE"
+printf '%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n' "$method" "$path" "$query" "$(date +%s)" \
+  "$(cat storage/logs/.started 2>/dev/null)" "$logpath" "$cachein" "$cacheout" > "$TMP/request"
 out=$(LB_REQUEST="$TMP/request" LB_RESPONSE="$TMP/response" timeout "${APP_TIMEOUT:-5}" bwbasic build/APP.BAS </dev/null 2>&1); rc=$?
 
 if [ $rc -eq 124 ]; then fail_page 504 "?BREAK IN LINE ${APP_TIMEOUT:-5}000" "Execution exceeded ${APP_TIMEOUT:-5}s. Someone wrote 10 GOTO 10."; exit 0; fi
@@ -78,6 +86,7 @@ fi
 status=$(sed -n 's/^STATUS //p;/^BODY$/q' "$TMP/response" | head -n1)
 ctype=$(sed -n 's/^TYPE //p;/^BODY$/q' "$TMP/response" | head -n1)
 extra=$(sed -n 's/^HEADER //p;/^BODY$/q' "$TMP/response" | head -n1)
+route=$(sed -n 's/^ROUTE //p;/^BODY$/q' "$TMP/response" | head -n1)
 sed '1,/^BODY$/d' "$TMP/response" > "$TMP/body"
 [ "$method_is_head" -eq 1 ] && : > "$TMP/body"
 send "${status:-200}" "${ctype:-text/html}" "$TMP/body" "$extra"

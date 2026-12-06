@@ -23,22 +23,22 @@ Take the next free ten after the last commit. Never renumber history.
 
    ```
    $ ./gosubtisan make:controller PingController
-   CONTROLLER CREATED: app/Http/Controllers/PingController.BAS (LINES 24000-24999)
-   ADD A ROUTE:  DATA "GET", "/your-uri", 24000
+   CONTROLLER CREATED: app/Http/Controllers/PingController.BAS (LINES 25000-25999)
+   ADD A ROUTE:  DATA "GET", "/your-uri", 25000
    ```
 
 2. Add the route to `routes/WEB.BAS` (or `routes/API.BAS`), inside the file's range:
 
    ```basic
-   10060 DATA "GET", "/ping", 24000
+   10070 DATA "GET", "/ping", 25000
    ```
 
 3. Write the controller. Values go to the view with `GOSUB 3800`, the view renders with `GOSUB 3700`:
 
    ```basic
-   24010 K$ = "title" : V$ = "PING" : GOSUB 3800
-   24020 VIEW$ = "ping" : GOSUB 3700
-   24030 RETURN
+   25010 K$ = "title" : V$ = "PING" : GOSUB 3800
+   25020 VIEW$ = "ping" : GOSUB 3700
+   25030 RETURN
    ```
 
    Query string: `QN$ = "name" : GOSUB 2600` leaves the decoded value in `QV$`.

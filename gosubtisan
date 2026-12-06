@@ -83,6 +83,8 @@ cmd_serve() {
   # rebuild only when a source is newer than the build (read-only containers say thanks)
   if [ ! -f build/APP.BAS ] || [ -n "$(find public framework config routes app -name '*.BAS' -newer build/APP.BAS | head -n1)" ]; then cmd_build; fi
   printf '\n  LARAVEL BASIC DEVELOPMENT SERVER STARTED: http://%s:%s\n  PRESS RUN/STOP (CTRL+C) TO QUIT.\n\n' "$host" "$port"
+  # /metrics wants an uptime. The log folder is the only writable place we have.
+  date +%s > storage/logs/.started 2>/dev/null || true
   exec socat "TCP-LISTEN:${port},bind=${host},reuseaddr,fork" EXEC:"$ROOT/bootstrap/handle.sh"
 }
 

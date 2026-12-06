@@ -2,3 +2,5 @@
 .env
 build/
 storage/logs/*.log
+storage/logs/.started
+storage/logs/metrics.cache

@@ -12,7 +12,7 @@ browser ──TCP──► socat (TCP-LISTEN, fork)
                    │  one process per connection, request on stdin
                    ▼
                  bootstrap/handle.sh          bash: parse, validate, limit
-                   │  writes METHOD / PATH / QUERY to $TMP/request
+                   │  writes METHOD / PATH / QUERY (+ time, log paths) to $TMP/request
                    │  timeout ${APP_TIMEOUT:-5} bwbasic build/APP.BAS
                    ▼
                  build/APP.BAS                one file, built by ./gosubtisan build
@@ -46,7 +46,10 @@ Nothing survives the request: `handle.sh` creates a temp dir and removes it on e
   The detail is shown only with `APP_DEBUG=true`.
 - Adds `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy` and a
   strict `Content-Security-Policy` to every response.
-- Appends one line per request to `storage/logs/laravel-basic.log`.
+- Appends one line per request to `storage/logs/laravel-basic.log`:
+  `[time] METHOD TARGET STATUS 45ms ROUTE`. The route pattern comes from BASIC, which
+  writes a `ROUTE` line next to `STATUS` in the response file. `/metrics` reads the log
+  back ([metrics.md](metrics.md)).
 
 ## Routes
 
@@ -83,7 +86,7 @@ its range (`?OUT OF RANGE ERROR`) and two files whose ranges overlap
 | 6000-6999 | config |
 | 9000 | generated dispatcher |
 | 10000-19998 | routes |
-| 20000+ | controllers, 1000 lines each |
+| 20000+ | controllers, 1000 lines each (24000: `/metrics`) |
 
 ## Views and escaping
 
