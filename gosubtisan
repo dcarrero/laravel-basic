@@ -8,7 +8,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
-VERSION="1.0.10"
+VERSION="1.1.0"
 
 # Load .env without overriding variables that are already set (Docker, CI...).
 if [ -f .env ]; then

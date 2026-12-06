@@ -6,7 +6,7 @@
 
 ```
 $ ./gosubtisan
-Laravel BASIC 1.0.10
+Laravel BASIC 1.1.0
 
 Usage: ./gosubtisan <command> [arguments]
 
@@ -100,9 +100,9 @@ If it works, do not RENUM it.
 ```
 $ ./gosubtisan about
 
-  Laravel BASIC ........................................ 1.0.10
+  Laravel BASIC ........................................ 1.1.0
   Interpreter ......................... bwBASIC (Bywater BASIC)
-  Routes ......................................... 7
+  Routes ......................................... 8
   Local variables ................................ 0
   Learn programming (es) ......... https://www.programacion.net/
   Learn security (es) ................. https://opensecurity.es/

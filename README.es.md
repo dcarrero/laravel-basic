@@ -172,6 +172,8 @@ laravel_basic_local_variables 0
 
 Las etiquetas usan el patrón de la ruta y nunca la URL tal cual, así que un escáner no te dispara la cardinalidad. Trae histograma de latencia, tiempo en marcha, versión y un indicador que cuenta las líneas del propio framework. Como trocear texto en BASIC es lento, guarda una caché y solo lee las líneas nuevas del log. Los detalles, en [docs/metrics.md](docs/metrics.md).
 
+<p align="center"><img src="docs/screenshots/metrics.png" alt="curl /metrics: peticiones por ruta y estado, histograma de latencia, 471 líneas de código y 0 variables locales" width="800"></p>
+
 ## Primeros pasos
 
 ### Docker, sin clonar nada

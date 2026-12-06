@@ -6,6 +6,26 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). 
 
 ## [Unreleased]
 
+Nothing yet. `10 GOTO 10`.
+
+## [1.1.0] - 2026-12-06
+
+```
+LOAD "METRICS",8,1
+RUN
+```
+
+### Added
+
+- `260 PRINT "METRICS: PROMETHEUS, MEET 1964"`: `GET /metrics` in the Prometheus text format, written in BASIC. Requests by route pattern and status, a latency histogram, uptime, build info, a gauge that counts the framework's own lines, and a cache so each scrape only parses the new log lines. Seven new tests.
+- `270 PRINT "BENCH: THE ONLY LARAVEL PORT THAT BRAGS ABOUT BEING SLOW"`: `./gosubtisan bench` measures `GET /users` over HTTP against bash + socat, Python, Node and PHP, in official images. Real numbers replace the old guesses: 32 req/s for us, 1,372 for Node. We are proud anyway.
+- `280 PRINT "LARAVEL GOTO AND LARAVEL BASIC: SIBLINGS, NOT RIVALS"`: a friendly comparison with [Laravel GOTO](https://github.com/pihedy/laravel-goto), the compiled BASIC port, on the README and the website.
+- `230 PRINT "A11Y: DIAGRAMS GET WORDS, THUMBNAILS GET SMALLER"`, `240 PRINT "HOLA, MUNDO"` and `250 PRINT "DISCUSSIONS: TALK AMONGST YOURSELVES"`: an accessible website, a README in Spanish and a place to argue.
+
+### Changed
+
+- The request log has a sixth field, the route pattern. BASIC decides it, bash writes it.
+- Five Dependabot updates to the GitHub Actions, one of them merged by hand like a type-in listing (`220 PRINT`).
 - `170 PRINT "SHELLCHECK: BASH GETS LINTED, BASIC DOES NOT"`: ShellCheck runs on every push. Three real warnings fixed (`cd ... || exit`, a quoted test operand, a real `if/else` at the end of the test suite). Same behaviour.
 - `180 PRINT "DEPENDABOT: WEEKLY, LIKE A MAGAZINE"`: Dependabot keeps the GitHub Actions up to date.
 - Badges, this changelog, a social preview image and a link to private vulnerability reporting in `SECURITY.md`.

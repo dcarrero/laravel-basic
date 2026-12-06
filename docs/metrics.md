@@ -29,6 +29,8 @@ laravel_basic_local_variables 0
 
 (Trimmed. The real output has every `# HELP` line and every bucket.)
 
+![curl /metrics, real output](screenshots/metrics.png)
+
 ## What you get
 
 | Metric | Type | What it is |

@@ -172,6 +172,8 @@ laravel_basic_local_variables 0
 
 Labels use the route pattern, never the raw path, so a scanner cannot blow up your cardinality. There is a latency histogram, uptime, build info and a gauge that counts the framework's own lines. Parsing in BASIC is slow, so it keeps a cache and only parses new log lines. Details in [docs/metrics.md](docs/metrics.md).
 
+<p align="center"><img src="docs/screenshots/metrics.png" alt="curl /metrics: requests by route and status, a latency histogram, 471 source lines and 0 local variables" width="800"></p>
+
 ## Getting started
 
 ### Docker, without cloning anything
