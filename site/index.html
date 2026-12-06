@@ -39,6 +39,8 @@ Elegant syntax. Expressive GOTOs. Zero local variables.</p>
 30 <a href="#screens">GOSUB SCREENSHOTS</a>
 40 <a href="#run">RUN</a>
 50 <a href="#cli">GOSUB GOSUBTISAN</a>
+55 <a href="#timer">PRINT TIMER</a>
+57 <a href="#sibling">GOSUB SIBLING</a>
 60 <a href="#docs">LIST DOCS</a>
 70 <a href="#press">PRINT "AS SEEN IN"</a>
 80 <a href="#sponsors">DATA SPONSORS</a>
@@ -150,12 +152,60 @@ GET     /users                 GOSUB 21000  UserController.BAS
 GET     /users/{id}            GOSUB 21100  UserController.BAS
 GET     /hello                 GOSUB 22000  HelloController.BAS
 GET     /goto                  GOSUB 23000  GotoController.BAS
+GET     /metrics               GOSUB 24000  MetricsController.BAS
 GET     /api/users             GOSUB 21300  UserController.BAS
 GET     /api/users/{id}        GOSUB 21200  UserController.BAS</pre>
 <figure>
-<img src="screenshots/cli.png" width="1056" height="716" loading="lazy" alt="./gosubtisan route:list and ./gosubtisan test: 14 passed, 0 failed, READY.">
-<figcaption>14 passed, 0 failed. Tested with curl and grep.</figcaption>
+<img src="screenshots/cli.png" width="1056" height="878" loading="lazy" alt="./gosubtisan route:list and ./gosubtisan test: 21 passed, 0 failed, READY.">
+<figcaption>21 passed, 0 failed. Tested with curl and grep.</figcaption>
 </figure>
+</section>
+
+<section id="timer" aria-labelledby="h-timer">
+<h2 id="h-timer"><span class="ln">55</span> PRINT TIMER</h2>
+<p><strong>The only Laravel port that brags about being slow.</strong> Measured with <code>./gosubtisan bench</code>: <code>GET /users</code> over HTTP, no keep-alive, three runs of 10&nbsp;s, median. Same data for everyone, no framework for anyone else.</p>
+<div class="tablewrap">
+<table>
+<caption class="sr">GET /users, requests per second and latency</caption>
+<thead><tr><th scope="col">GET /users</th><th scope="col">req/s, 1 conn</th><th scope="col">p50, 1 conn</th><th scope="col">req/s, 16 conns</th><th scope="col">p99, 16 conns</th></tr></thead>
+<tbody>
+<tr><th scope="row">Laravel BASIC</th><td>32</td><td>30.1&nbsp;ms</td><td>131</td><td>613.5&nbsp;ms</td></tr>
+<tr><th scope="row">bash + socat (no BASIC)</th><td>94</td><td>9.9&nbsp;ms</td><td>369</td><td>199.4&nbsp;ms</td></tr>
+<tr><th scope="row">Python 3.14 http.server</th><td>1,301</td><td>0.7&nbsp;ms</td><td>1,678</td><td>11.0&nbsp;ms</td></tr>
+<tr><th scope="row">Node.js 24 http</th><td>1,372</td><td>0.6&nbsp;ms</td><td>2,285</td><td>18.6&nbsp;ms</td></tr>
+<tr><th scope="row">PHP 8.5 php -S</th><td>1,268</td><td>0.7&nbsp;ms</td><td>2,059</td><td>23.0&nbsp;ms</td></tr>
+</tbody>
+</table>
+</div>
+<p>Mac Studio M2 Max, Docker Desktop, 6 December 2026. Node is about 40 times faster. About 20&nbsp;ms of every request is bwBASIC booting, reading 471 lines and rendering. Method, min-max and raw data: <a href="https://github.com/dcarrero/laravel-basic/blob/main/docs/benchmark.md">docs/benchmark.md</a>.</p>
+<figure>
+<img src="screenshots/bench.png" width="1056" height="513" loading="lazy" alt="./gosubtisan bench: Laravel BASIC at 32 req/s, Node.js at 1,372 req/s, READY.">
+<figcaption>Slow, measured, reproducible.</figcaption>
+</figure>
+<p>And when it is slow, you can watch it: <code>GET /metrics</code> speaks Prometheus, and it is written in BASIC.</p>
+<pre class="listing">$ curl -s localhost:8000/metrics | grep -E 'requests_total|local'
+laravel_basic_http_requests_total{method="GET",route="/users",status="200"} 1
+laravel_basic_http_requests_total{method="GET",route="/users/{id}",status="200"} 1
+laravel_basic_http_requests_total{method="GET",route="(unmatched)",status="404"} 1
+laravel_basic_local_variables 0</pre>
+</section>
+
+<section id="sibling" aria-labelledby="h-sibling">
+<h2 id="h-sibling"><span class="ln">57</span> GOSUB SIBLING</h2>
+<p>We are not the only Laravel in BASIC. <a href="https://github.com/pihedy/laravel-goto">Laravel GOTO</a>, by pihedy (who also wrote <a href="https://github.com/pihedy/laravel-cobol">laravel-cobol</a>), got there too. Siblings, not rivals:</p>
+<div class="tablewrap">
+<table>
+<caption class="sr">Laravel GOTO compared with Laravel BASIC</caption>
+<thead><tr><th scope="col"></th><th scope="col">Laravel GOTO</th><th scope="col">Laravel BASIC</th></tr></thead>
+<tbody>
+<tr><th scope="row">BASIC</th><td>FreeBASIC (QBasic mode), compiled</td><td>bwBASIC, interpreted</td></tr>
+<tr><th scope="row">HTTP</th><td>CGI behind lighttpd</td><td>socat and a bash adapter</td></tr>
+<tr><th scope="row">Speed</th><td>1.24 ms, 807 req/s (their laptop, binary run directly, no HTTP)</td><td>30.1 ms, 32 req/s (over HTTP). Not comparable. They are faster anyway</td></tr>
+<tr><th scope="row">Only there</th><td>Middleware, CSRF, POST forms, migrations, seeders, token auth</td><td>GHCR image, read-only container, CI with ShellCheck, /metrics, this website, docs in two languages</td></tr>
+</tbody>
+</table>
+</div>
+<p>Pick Laravel GOTO for the fuller framework. Pick Laravel BASIC to <code>docker run</code> it in ten seconds and watch it in Grafana. Or run both and argue in <a href="https://github.com/dcarrero/laravel-basic/discussions">Discussions</a>.</p>
 </section>
 
 <section id="docs" aria-labelledby="h-docs">
@@ -166,6 +216,8 @@ GET     /api/users/{id}        GOSUB 21200  UserController.BAS</pre>
 <li><a href="https://github.com/dcarrero/laravel-basic/blob/main/docs/gosubtisan.md">gosubtisan</a>: every command, with real output.</li>
 <li><a href="https://github.com/dcarrero/laravel-basic/blob/main/docs/deployment.md">Deployment</a>: read-only Docker, tmpfs, healthcheck, and why not production.</li>
 <li><a href="https://github.com/dcarrero/laravel-basic/blob/main/docs/testing.md">Testing</a>: curl, grep and GitHub Actions.</li>
+<li><a href="https://github.com/dcarrero/laravel-basic/blob/main/docs/metrics.md">Metrics</a>: /metrics for Prometheus, written in BASIC.</li>
+<li><a href="https://github.com/dcarrero/laravel-basic/blob/main/docs/benchmark.md">Benchmark</a>: how slow, exactly, and how to measure it yourself.</li>
 <li><a href="https://github.com/dcarrero/laravel-basic/blob/main/docs/contributing.md">Contributing</a>: add a route, add a view, number your commits.</li>
 </ul>
 </section>

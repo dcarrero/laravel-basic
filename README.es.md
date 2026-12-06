@@ -33,7 +33,7 @@ LOAD "LARAVEL",8,1
 
 *Captura real. La sirven bash, socat y un intérprete de BASIC. Ningún PHP sufrió daños.*
 
-[Por qué](#por-qué-basic) · [Una muestra](#una-muestra) · [Primeros pasos](#primeros-pasos) · [Espacios de nombres](#espacios-de-nombres-por-número-de-línea) · [gosubtisan](#gosubtisan) · [Rendimiento](#rendimiento) · [Hoja de ruta](#hoja-de-ruta) · [Preguntas frecuentes](#preguntas-frecuentes) · [Patrocinadores](#patrocinadores) · [Autor](#autor)
+[Por qué](#por-qué-basic) · [Una muestra](#una-muestra) · [Primeros pasos](#primeros-pasos) · [Espacios de nombres](#espacios-de-nombres-por-número-de-línea) · [gosubtisan](#gosubtisan) · [Rendimiento](#rendimiento) · [Frente a Laravel GOTO](#laravel-goto-frente-a-laravel-basic) · [Hoja de ruta](#hoja-de-ruta) · [Preguntas frecuentes](#preguntas-frecuentes) · [Patrocinadores](#patrocinadores) · [Autor](#autor)
 
 </div>
 
@@ -304,6 +304,21 @@ Node va unas 40 veces más rápido que nosotros. Lo sabemos. El grupo de control
 <p align="center"><img src="docs/screenshots/bench.png" alt="./gosubtisan bench: Laravel BASIC a 32 peticiones por segundo, Node.js a 1.372, READY." width="800"></p>
 
 No hemos medido Laravel. Por respeto.
+
+## Laravel GOTO frente a Laravel BASIC
+
+No somos el único Laravel en BASIC. [Laravel GOTO](https://github.com/pihedy/laravel-goto), de pihedy (que también firma [laravel-cobol](https://github.com/pihedy/laravel-cobol), el port que lo empezó todo), llegó a la misma idea. Dos dialectos y un mismo sueño de 1964. Somos hermanos, no rivales:
+
+| | [Laravel GOTO](https://github.com/pihedy/laravel-goto) | Laravel BASIC |
+|---|---|---|
+| BASIC | FreeBASIC en modo QBasic, **compilado** en un único binario | bwBASIC, **interpretado**. Cambias una línea y recargas |
+| HTTP | CGI detrás de lighttpd | socat y un adaptador en bash |
+| Velocidad | 1,24 ms y 807 peticiones por segundo en [su benchmark](https://github.com/pihedy/laravel-goto#performance), en su portátil, ejecutando el binario directamente y sin HTTP | 30,1 ms y 32 peticiones por segundo en [el nuestro](docs/benchmark.md), por HTTP. Con métodos distintos no se pueden comparar, y aun así ellos van más rápido |
+| Lo que tiene y nosotros no | Middleware, CSRF, formularios POST, migraciones, seeders, autenticación de la API con token Bearer, `renum` y `lint` | |
+| Lo que tenemos y él no | | Imagen multiarquitectura en GHCR, contenedor de solo lectura con healthcheck, CI con ShellCheck, `/metrics` para Prometheus, una [web](https://dcarrero.github.io/laravel-basic/), documentación y un README en español |
+| Licencia | MIT | MIT |
+
+Elige **Laravel GOTO** si quieres el framework más completo y un binario que gana a Go en su propio benchmark. Elige **Laravel BASIC** si quieres arrancarlo con `docker run` en diez segundos, verlo en Grafana y cambiar una línea sin compilar nada. O usa los dos y discutidlo en [Discussions](https://github.com/dcarrero/laravel-basic/discussions).
 
 ## Hoja de ruta
 

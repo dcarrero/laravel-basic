@@ -33,7 +33,7 @@ LOAD "LARAVEL",8,1
 
 *Real screenshot. Served by bash, socat and a BASIC interpreter. No PHP was harmed.*
 
-[Why](#why-basic) · [A taste](#a-taste) · [Getting started](#getting-started) · [Line-number namespaces](#line-number-namespaces) · [gosubtisan](#gosubtisan) · [Performance](#performance) · [Roadmap](#roadmap) · [FAQ](#faq) · [Sponsors](#sponsors) · [Author](#author)
+[Why](#why-basic) · [A taste](#a-taste) · [Getting started](#getting-started) · [Line-number namespaces](#line-number-namespaces) · [gosubtisan](#gosubtisan) · [Performance](#performance) · [vs Laravel GOTO](#laravel-goto-vs-laravel-basic) · [Roadmap](#roadmap) · [FAQ](#faq) · [Sponsors](#sponsors) · [Author](#author)
 
 </div>
 
@@ -304,6 +304,21 @@ Node is about 40 times faster than us. We know. The control group (the same bash
 <p align="center"><img src="docs/screenshots/bench.png" alt="./gosubtisan bench: Laravel BASIC at 32 req/s, Node.js at 1,372 req/s, READY." width="800"></p>
 
 We did not benchmark Laravel. Out of respect.
+
+## Laravel GOTO vs Laravel BASIC
+
+We are not the only Laravel in BASIC. [Laravel GOTO](https://github.com/pihedy/laravel-goto), by pihedy (who also wrote [laravel-cobol](https://github.com/pihedy/laravel-cobol), the port that started all this), got there too. Two dialects, one 1964 dream. Siblings, not rivals:
+
+| | [Laravel GOTO](https://github.com/pihedy/laravel-goto) | Laravel BASIC |
+|---|---|---|
+| BASIC | FreeBASIC in QBasic mode, **compiled** into one binary | bwBASIC, **interpreted**. Edit a line, refresh |
+| HTTP | CGI behind lighttpd | socat and a bash adapter |
+| Speed | 1.24 ms and 807 req/s in [their benchmark](https://github.com/pihedy/laravel-goto#performance), on their laptop, running the binary directly, without HTTP | 30.1 ms and 32 req/s in [ours](docs/benchmark.md), over HTTP. Different methods, so not comparable. They are faster anyway |
+| What it has that we don't | Middleware, CSRF, POST forms, migrations, seeders, Bearer-token API auth, `renum` and `lint` | |
+| What we have that it doesn't | | Multi-arch image on GHCR, read-only container with healthcheck, CI with ShellCheck, `/metrics` for Prometheus, a [website](https://dcarrero.github.io/laravel-basic/), docs, a README in Spanish |
+| License | MIT | MIT |
+
+Pick **Laravel GOTO** if you want the fuller framework and a binary that beats Go in its own benchmark. Pick **Laravel BASIC** if you want to `docker run` it in ten seconds, watch it in Grafana and change a line without compiling anything. Or run both and argue about it in [Discussions](https://github.com/dcarrero/laravel-basic/discussions).
 
 ## Roadmap
 
