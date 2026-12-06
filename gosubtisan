@@ -113,6 +113,15 @@ cmd_make_controller() {
   printf 'CONTROLLER CREATED: %s (LINES %d-%d)\nADD A ROUTE:  DATA "GET", "/your-uri", %d\nREADY.\n' "$file" "$lo" "$((lo + 999))" "$lo"
 }
 
+cmd_bench() {
+  # Runs on your machine, not in a container: it starts five servers and a sixth container to shout at them.
+  command -v docker >/dev/null || die "DOCKER NOT FOUND ERROR. THE BENCHMARK LIVES IN CONTAINERS"
+  local compose=(docker compose -f bench/docker-compose.yml)
+  "${compose[@]}" up -d --build --quiet-pull >&2 || die "DEVICE NOT PRESENT ERROR. COMPOSE DID NOT START"
+  "${compose[@]}" --profile loader run --rm --build loader || { "${compose[@]}" down -v >&2; die "BENCHMARK FAILED ERROR"; }
+  "${compose[@]}" down -v >&2
+}
+
 cmd_inspire() {
   local q=(
     "10 GOTO 10 is not a bug. It is a long-running process."
@@ -150,6 +159,7 @@ Usage: ./gosubtisan <command> [arguments]
   route:list            List all DATA statements that are secretly routes
   make:controller Name  Create a controller in the next free 1000-line range
   test                  Run the test suite (curl, mostly)
+  bench                 Benchmark /users against bash, Python, Node and PHP (needs Docker)
   inspire               Display an inspiring quote
   about                 Display basic information. Pun intended
   renum                 Renumber all lines (not implemented: it is a breaking change)
@@ -162,6 +172,7 @@ case "${1:-list}" in
   route:list) cmd_route_list ;;
   make:controller) shift; cmd_make_controller "${1:-}" ;;
   test) exec "$ROOT/tests/run.sh" ;;
+  bench) cmd_bench ;;
   inspire) cmd_inspire ;;
   about) cmd_about ;;
   renum) die "RENUM IS A BREAKING CHANGE ERROR. EVERY GOTO IN THE UNIVERSE WOULD BREAK" ;;

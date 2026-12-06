@@ -271,7 +271,7 @@ GET     /api/users             GOSUB 21300  UserController.BAS
 GET     /api/users/{id}        GOSUB 21200  UserController.BAS
 ```
 
-<p align="center"><img src="docs/screenshots/cli.png" alt="./gosubtisan route:list and ./gosubtisan test: 14 passed, 0 failed, READY." width="800"></p>
+<p align="center"><img src="docs/screenshots/cli.png" alt="./gosubtisan route:list and ./gosubtisan test: 21 passed, 0 failed, READY." width="800"></p>
 
 | Command | What it does |
 |---|---|
@@ -279,6 +279,7 @@ GET     /api/users/{id}        GOSUB 21200  UserController.BAS
 | `serve` | Starts the dev server on `:8000` |
 | `route:list` | Lists the DATA statements that are secretly routes |
 | `make:controller FooController` | Creates a controller in the next free 1000-line range |
+| `bench` | Benchmarks `/users` against bash, Python, Node and PHP (needs Docker) |
 | `test` | Runs the test suite |
 | `inspire` | Prints an inspiring quote |
 | `about` | Basic information. Pun intended |
@@ -286,16 +287,21 @@ GET     /api/users/{id}        GOSUB 21200  UserController.BAS
 
 ## Performance
 
-Measured in a Linux container, sequential requests, warm cache (there is no cache):
+**The only Laravel port that brags about being slow.** Measured with `./gosubtisan bench`: `GET /users` over HTTP, no keep-alive, three runs of 10 s, median. Same data and same table for everyone; nobody else gets a framework.
 
-| Route | Avg. response |
-|---|---|
-| `GET /` | ~35 ms |
-| `GET /users` | ~45 ms |
-| `GET /users/{id}` | ~50 ms |
-| `GET /api/users` | ~50 ms |
+| `GET /users` | req/s, 1 conn | p50, 1 conn | req/s, 4 conns | req/s, 16 conns | p99, 16 conns |
+|---|---:|---:|---:|---:|---:|
+| **Laravel BASIC** | **32** | **30.1 ms** | **100** | **131** | **613.5 ms** |
+| bash + socat (no BASIC) | 94 | 9.9 ms | 214 | 369 | 199.4 ms |
+| Python 3.14 `http.server` | 1,301 | 0.7 ms | 1,565 | 1,678 | 11.0 ms |
+| Node.js 24 `http` | 1,372 | 0.6 ms | 2,346 | 2,285 | 18.6 ms |
+| PHP 8.5 `php -S` | 1,268 | 0.7 ms | 2,147 | 2,059 | 23.0 ms |
 
-Every request boots a fresh interpreter, parses ~300 lines of BASIC and exits. It is the purest form of share-nothing architecture. PHP-FPM wishes.
+<sub>Mac Studio M2 Max, Docker Desktop (arm64 VM, 12 CPUs). 6 December 2026. Runs vary: one PHP run did 538 req/s and the next 1,454. Full tables, min-max, method and raw data in [docs/benchmark.md](docs/benchmark.md).</sub>
+
+Node is about 40 times faster than us. We know. The control group (the same bash and socat, without BASIC) answers in 9.9 ms, so about 20 ms of every request is bwBASIC booting, reading 471 lines and rendering. Every request is a fresh interpreter: the purest share-nothing architecture there is. PHP-FPM wishes. Our users do not.
+
+<p align="center"><img src="docs/screenshots/bench.png" alt="./gosubtisan bench: Laravel BASIC at 32 req/s, Node.js at 1,372 req/s, READY." width="800"></p>
 
 We did not benchmark Laravel. Out of respect.
 
@@ -345,6 +351,7 @@ The long versions, for people who read manuals (all four of you):
 - [Deployment](docs/deployment.md): read-only Docker, tmpfs, healthcheck, and why not production.
 - [Testing](docs/testing.md): curl, grep and GitHub Actions.
 - [Metrics](docs/metrics.md): `/metrics` for Prometheus, written in BASIC.
+- [Benchmark](docs/benchmark.md): how slow, exactly, and how to measure it yourself.
 - [Contributing](docs/contributing.md): add a route, add a view, number your commits.
 
 ## Security

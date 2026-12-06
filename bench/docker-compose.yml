@@ -1,0 +1,52 @@
+# The benchmark. Five servers, one page (GET /users from database/users.csv), one stopwatch.
+# Run it with ./gosubtisan bench. Every contender is an official image, no framework.
+name: laravel-basic-bench
+services:
+  basic:            # Laravel BASIC itself, configured exactly like ../docker-compose.yml
+    build: ..
+    image: laravel-basic:bench
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/storage/logs:uid=1000,gid=1000,mode=0755
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  bash:             # the same bash + socat, minus BASIC: what the framework costs
+    image: laravel-basic:bench
+    depends_on: [basic]
+    command: ["socat", "TCP-LISTEN:8000,reuseaddr,fork", "EXEC:/bench/bash/handle.sh"]
+    healthcheck: { disable: true }
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - ./bash:/bench/bash:ro
+      - ../database:/data:ro
+  python:
+    image: python:3.14-slim
+    command: ["python", "/bench/server.py"]
+    volumes:
+      - ./python:/bench:ro
+      - ../database:/data:ro
+  node:
+    image: node:24-slim
+    command: ["node", "/bench/server.js"]
+    volumes:
+      - ./node:/bench:ro
+      - ../database:/data:ro
+  php:
+    image: php:8.5-cli
+    command: ["php", "-S", "0.0.0.0:8000", "/bench/index.php"]
+    volumes:
+      - ./php:/bench:ro
+      - ../database:/data:ro
+  loader:           # hey, from Debian. It does the shouting.
+    build: ./loader
+    profiles: [loader]
+    environment:
+      - BENCH_DURATION
+      - BENCH_RUNS
+      - BENCH_CONCURRENCY
+    volumes:
+      - ./run.sh:/bench/run.sh:ro
+      - ./results:/results
+    command: ["/bench/run.sh"]

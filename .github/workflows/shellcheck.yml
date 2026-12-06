@@ -8,4 +8,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: LINT "BASH",8,1
-        run: shellcheck --version && shellcheck gosubtisan bootstrap/*.sh tests/*.sh
+        run: shellcheck --version && shellcheck gosubtisan bootstrap/*.sh tests/*.sh bench/*.sh bench/bash/*.sh

@@ -15,6 +15,7 @@ Usage: ./gosubtisan <command> [arguments]
   route:list            List all DATA statements that are secretly routes
   make:controller Name  Create a controller in the next free 1000-line range
   test                  Run the test suite (curl, mostly)
+  bench                 Benchmark /users against bash, Python, Node and PHP (needs Docker)
   inspire               Display an inspiring quote
   about                 Display basic information. Pun intended
   renum                 Renumber all lines (not implemented: it is a breaking change)
@@ -71,6 +72,21 @@ Past line 63000 it answers `OUT OF MEMORY ERROR. LINE NUMBERS STOP AT 63999. TIM
 
 Builds, starts socat on `127.0.0.1:${TEST_PORT:-8099}` and runs `tests/run.sh`.
 See [testing.md](testing.md).
+
+## bench
+
+Starts `bench/docker-compose.yml` (Laravel BASIC, bash + socat, Python, Node and PHP),
+hammers `GET /users` with hey from a sixth container and prints one table per concurrency.
+Needs Docker. Results and method: [benchmark.md](benchmark.md).
+
+```
+$ ./gosubtisan bench
+  run 1  c=1   Laravel BASIC                  33.8 req/s  p50   29.10 ms
+  ...
+| Laravel BASIC | 32 (30-34) | 31.6 | 30.1 | 39.8 | 54.9 | 3088 | 0 |
+  ...
+  READY.
+```
 
 ## inspire
 
