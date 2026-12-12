@@ -27,7 +27,7 @@ jobs:
             convert "site/screenshots/$f.png" -resize 640x -strip -colors 64 "site/screenshots/$f-640.png"
           done
       - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: deployment
